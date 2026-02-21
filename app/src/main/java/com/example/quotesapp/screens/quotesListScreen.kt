@@ -13,7 +13,7 @@ import com.example.quotesapp.models.Quote
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun quotesListScreen(data: Array<Quote>, onClick: () -> Unit) {
+fun quotesListScreen(data: Array<Quote>, onClick: (quote: Quote) -> Unit) {
 
     Box(modifier = Modifier.fillMaxSize()) {
         Box(
@@ -45,7 +45,7 @@ fun quotesListScreen(data: Array<Quote>, onClick: () -> Unit) {
                 .fillMaxSize()
                 .padding(top = 100.dp)
         ) {
-            quotesList(data) { onClick() }
+            quotesList(data, onClick)
         }
     }
 

@@ -32,10 +32,10 @@ import com.example.quotesapp.models.Quote
 
 
 @Composable
-fun quotesListItem(quote: Quote , onClick: ()-> Unit) {
+fun quotesListItem(quote: Quote , onClick: (quote: Quote)-> Unit) {
     Card(elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         modifier = Modifier
-                .clickable{ onClick() }
+                .clickable{ onClick(quote) }
                 .padding(8.dp))
     {
         Row(

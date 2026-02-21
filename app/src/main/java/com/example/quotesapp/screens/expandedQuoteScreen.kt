@@ -1,5 +1,6 @@
 package com.example.quotesapp.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.material.icons.Icons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -29,10 +30,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.quotesapp.R
 import com.example.quotesapp.models.Quote
+import com.example.quotesapp.ui.DataManager
 
 @Composable
 fun expandedQuote(quote: Quote)
 {
+    BackHandler() {
+        DataManager.switchPages(null)
+    }
+
+
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier

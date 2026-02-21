@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draganddrop.DragAndDropTargetModifierNode
 import com.example.quotesapp.screens.expandedQuote
 import com.example.quotesapp.screens.quotesList
 import com.example.quotesapp.screens.quotesListScreen
@@ -39,10 +40,13 @@ class MainActivity : ComponentActivity() {
     {
         if(DataManager.isDataLoaded.value)
         {
+            if(DataManager.currentPage.value == Pages.LISTING)
             quotesListScreen(data = DataManager.data)
             {
-
+                DataManager.switchPages(it)
             }
+            else DataManager.currentQuote?.let { expandedQuote(quote = it) }
+
 
         }
         else
@@ -63,4 +67,12 @@ class MainActivity : ComponentActivity() {
     }
 
 }
+
+enum class Pages
+{
+    LISTING,
+    DETAIL
+}
+
+
 

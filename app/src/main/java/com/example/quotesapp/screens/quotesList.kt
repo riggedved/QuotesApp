@@ -9,14 +9,12 @@ import com.example.quotesapp.models.Quote
 
 
 @Composable
-fun quotesList(data :Array<Quote>, onClick: ()-> Unit)
+fun quotesList(data :Array<Quote>, onClick: (quote: Quote)-> Unit)
 {
     LazyColumn( content = {
         items(data){
-            quotesListItem(quote = it)
-            {
-                onClick()
-            }
+            quotesListItem(quote = it, onClick)
+
         }
     })
 }

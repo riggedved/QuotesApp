@@ -3,11 +3,16 @@ package com.example.quotesapp.ui
 import android.content.Context
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
+import com.example.quotesapp.Pages
 import com.example.quotesapp.models.Quote
 import com.google.gson.Gson
 
 object DataManager {
     var data = emptyArray< Quote>()
+
+    var currentPage = mutableStateOf(Pages.LISTING)
+
+    var currentQuote: Quote? = null
     var isDataLoaded = mutableStateOf(false)
 
     fun loadAssetsFronFile(context: Context)
@@ -23,4 +28,14 @@ object DataManager {
         isDataLoaded.value = true
 
     }
+
+    fun switchPages(quote: Quote?)
+    {
+        if(currentPage.value == Pages.LISTING) {
+            currentQuote = quote
+            currentPage.value = Pages.DETAIL
+        }
+        else currentPage.value = Pages.LISTING
+    }
+
 }
